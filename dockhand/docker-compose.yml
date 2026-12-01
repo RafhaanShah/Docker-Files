@@ -2,7 +2,7 @@
 services:
   dockhand:
     container_name: dockhand
-    image: fnsys/dockhand:v1.0.55
+    image: fnsys/dockhand:v1.0.59
     extends:
       file: ../base.yml
       service: base
