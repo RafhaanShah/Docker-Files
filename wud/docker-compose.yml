@@ -1,4 +1,4 @@
-# https://docs.docker.com/reference/compose-file/
+# https://getwud.app/
 
 services:
   wud:
@@ -15,7 +15,7 @@ services:
     environment:
       - WUD_REGISTRY_HUB_PUBLIC_LOGIN
       - WUD_REGISTRY_HUB_PUBLIC_PASSWORD
-      - WUD_WATCHER_DOCKER_CRON=0 */12 * * * # every 12 hours
+      - WUD_WATCHER_DOCKER_LOCAL_CRON=0 */12 * * * # every 12 hours
       - WUD_AUTH_BASIC_RAF_USER=raf
       - WUD_AUTH_BASIC_RAF_HASH
       # configure DOCKER instead of DOCKER_COMPOSE
