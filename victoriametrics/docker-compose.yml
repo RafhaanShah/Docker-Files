@@ -17,7 +17,7 @@ services:
       - "--influxListenAddr=:8189" # InfluxDB line protocol, UDP / TCP
       - "--httpListenAddr=:8428" # HTTP / InfluxDB format, TCP
       - "--search.latencyOffset=1s" # Data becomes available 1s after ingestion
-      - "--retentionPeriod=6" # Months
+      - "--retentionPeriod=1" # Months
       - "--selfScrapeInterval=60s" # Collect internal metrics
       - "--promscrape.config=prometheus.yml" # Scrape Prometheus endpoints
     # expose directly, don't need to go through proxy
