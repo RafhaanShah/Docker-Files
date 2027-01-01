@@ -5,11 +5,9 @@ prune: true
 
 datasources:
   - name: VictoriaMetrics
-    orgId: 1
     type: prometheus
     access: proxy
     url: http://victoriametrics:8428
-    editable: true
     jsonData:
       timeInterval: 1s
 
@@ -17,6 +15,11 @@ datasources:
     type: victoriametrics-metrics-datasource
     access: proxy
     url: http://victoriametrics:8428
+
+  - name: VictoriaLogs
+    type: victoriametrics-logs-datasource
+    access: proxy
+    url: http://victorialogs:9428
 #   - name: Elasticsearch-Netflow
 #     type: elasticsearch
 #     access: proxy

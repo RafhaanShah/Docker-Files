@@ -1,6 +1,8 @@
 # https://github.com/passteque/gluetun
 # see https://blog.tymscar.com/posts/imgurukproxy/
-# test with: docker run --rm alpine sh -c "ping -c 1 -W 2 1.1.1.1 && nslookup -timeout=2 google.com && wget -T 5 -qO- ipecho.net/plain; echo"
+# test with: docker run --rm --network container:gluetun curlimages/curl:latest -sS --max-time 10 --resolve ifconfig.me:443:127.0.0.1 https://ifconfig.me/ip
+# configure DNS Resolver to point redirect domains to this host
+# configure Reverse Proxy on this host to route redirect domains to gluetun
 
 services:
   gluetun:

@@ -12,6 +12,7 @@ services:
       - "opnsense.lan:192.168.1.1"
     command:
       - "--storageDataPath=/storage"
+      - "--storage.minFreeDiskSpaceBytes=2GB"
       - "--graphiteListenAddr=:2003" # Graphite plaintext format, UDP / TCP
       - "--opentsdbListenAddr=:4242" # OpenTSDB format, UDP / TCP
       - "--influxListenAddr=:8189" # InfluxDB line protocol, UDP / TCP
@@ -20,6 +21,7 @@ services:
       - "--retentionPeriod=1" # Months
       - "--selfScrapeInterval=60s" # Collect internal metrics
       - "--promscrape.config=prometheus.yml" # Scrape Prometheus endpoints
+      - "--loggerLevel=WARN"
     # expose directly, don't need to go through proxy
     ports:
       - "2003:2003/udp" # Proxmox: Collectd -> Graphite
@@ -39,6 +41,26 @@ services:
       # web UI at /vmui
       - "traefik.enable=true"
       - "traefik.http.services.victoriametrics-victoriametrics.loadbalancer.server.port=8428"
+      - "wud.tag.include=^v\\d+\\.\\d+\\.\\d+$$"
+
+  victorialogs:
+    container_name: victorialogs
+    image: victoriametrics/victoria-logs:v1.57.0
+    extends:
+      file: ../base.yml
+      service: base
+    command:
+      - "--storageDataPath=/vlogs"
+      - "--retention.maxDiskSpaceUsageBytes=1GiB"
+      - "--retentionPeriod=4w"
+      - "--loggerLevel=WARN"
+    ports:
+      - "9428:9428"
+    volumes:
+      - ./logs:/vlogs
+    labels:
+      # web UI at /select/vmui
+      - "traefik.enable=true"
       - "wud.tag.include=^v\\d+\\.\\d+\\.\\d+$$"
 
 include:
